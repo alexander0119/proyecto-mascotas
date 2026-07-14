@@ -1,0 +1,20 @@
+<div class="container mt-5">
+  <h3 class="text-center text-info mb-4">Solicitudes Recibidas</h3>
+
+  <div *ngIf="listaSolicitudes.length === 0" class="alert alert-warning text-center">
+    No hay solicitudes registradas todavía
+  </div>
+
+  <div class="row" *ngFor="let sol of listaSolicitudes">
+    <div class="col-md-6 mb-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <p><strong>Nombre:</strong> {{ sol.nombre }}</p>
+          <p><strong>Mascota:</strong> {{ sol.mascota }}</p>
+          <p><strong>Edad:</strong> {{ sol.edad }} años</p>
+          <p><strong>Correo:</strong> {{ sol.email }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

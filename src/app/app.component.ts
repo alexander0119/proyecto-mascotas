@@ -1,13 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { NavbarComponent } from './components/navbar/navbar.component'; // <-- Importamos
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  imports: [RouterOutlet, NavbarComponent],             // <-- Agregamos
+  templateUrl: './app.component.html'
 })
-export class AppComponent {
-  title = 'adopcion-mascotas';
-}
+export class AppComponent {}

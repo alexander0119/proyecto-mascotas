@@ -1,0 +1,85 @@
+<div class="container mt-4">
+  <h2 class="text-center text-success mb-4">Solicitud de Adopción 🐾</h2>
+
+  <form #formAdopcion="ngForm" (ngSubmit)="guardarSolicitud()" class="shadow p-4 rounded bg-light">
+
+    <!-- Nombre -->
+    <div class="mb-3">
+      <label class="form-label">Nombre completo</label>
+      <input 
+        type="text" 
+        class="form-control" 
+        name="nombre" 
+        [(ngModel)]="solicitud.nombre" 
+        required 
+        minlength="3" 
+        maxlength="50"
+        placeholder="Ej: Matias Pérez"
+      >
+      <div *ngIf="formAdopcion.controls['nombre']?.touched && formAdopcion.controls['nombre']?.invalid" class="text-danger small mt-1">
+        <span *ngIf="formAdopcion.controls['nombre']?.errors?.['required']">El nombre es obligatorio</span>
+        <span *ngIf="formAdopcion.controls['nombre']?.errors?.['minlength']">Debe tener al menos 3 caracteres</span>
+        <span *ngIf="formAdopcion.controls['nombre']?.errors?.['maxlength']">No puede superar los 50 caracteres</span>
+      </div>
+    </div>
+
+    <!-- Mascota (lista desplegable) -->
+    <div class="mb-3">
+      <label class="form-label">Mascota que desea adoptar</label>
+      <select 
+        class="form-select" 
+        name="mascota" 
+        [(ngModel)]="solicitud.mascota" 
+        required
+      >
+        <option value="">-- Seleccione una mascota --</option>
+        <option *ngFor="let m of listaMascotas" [value]="m.nombre">{{ m.nombre }}</option>
+      </select>
+      <div *ngIf="formAdopcion.controls['mascota']?.touched && formAdopcion.controls['mascota']?.invalid" class="text-danger small mt-1">
+        Debe elegir una mascota de la lista
+      </div>
+    </div>
+
+    <!-- Edad de la mascota -->
+    <div class="mb-3">
+      <label class="form-label">Edad aproximada de la mascota (años)</label>
+      <input 
+        type="number" 
+        class="form-control" 
+        name="edad" 
+        [(ngModel)]="solicitud.edad" 
+        required 
+        min="0" 
+        max="25"
+        placeholder="Ej: 2"
+      >
+      <div *ngIf="formAdopcion.controls['edad']?.touched && formAdopcion.controls['edad']?.invalid" class="text-danger small mt-1">
+        <span *ngIf="formAdopcion.controls['edad']?.errors?.['required']">La edad es obligatoria</span>
+        <span *ngIf="formAdopcion.controls['edad']?.errors?.['min']">No puede ser menor a 0 años</span>
+        <span *ngIf="formAdopcion.controls['edad']?.errors?.['max']">No puede superar los 25 años</span>
+      </div>
+    </div>
+
+    <!-- Correo electrónico -->
+    <div class="mb-3">
+      <label class="form-label">Correo electrónico</label>
+      <input 
+        type="email" 
+        class="form-control" 
+        name="email" 
+        [(ngModel)]="solicitud.email" 
+        required
+        placeholder="ejemplo@correo.com"
+      >
+      <div *ngIf="formAdopcion.controls['email']?.touched && formAdopcion.controls['email']?.invalid" class="text-danger small mt-1">
+        <span *ngIf="formAdopcion.controls['email']?.errors?.['required']">El correo es obligatorio</span>
+        <span *ngIf="formAdopcion.controls['email']?.errors?.['email']">Ingrese un correo válido</span>
+      </div>
+    </div>
+
+    <!-- Botón de envío -->
+    <button type="submit" class="btn btn-success w-100" [disabled]="!formAdopcion.valid">
+      Enviar Solicitud
+    </button>
+  </form>
+</div>
