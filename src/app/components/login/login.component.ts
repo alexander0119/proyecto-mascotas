@@ -19,6 +19,7 @@ export class LoginComponent {
   iniciarSesion() {
     if (this.usuario === 'adoptante' && this.clave === '1234') {
       this.error = false;
+      localStorage.setItem('sesionActivada','SI');
       this.router.navigate(['/formulario']);
     } else {
       this.error = true;

@@ -29,6 +29,12 @@ export class FormularioComponent {
 
   constructor(private router: Router) {}
 
+  ngOnInit(): void{
+    if (localStorage.getItem('sesionActiva') !== 'SI') {
+      this.router.navigate(['/']);
+    }
+  }
+
   guardarSolicitud() {
     // Guardar en localStorage
     const solicitudes = JSON.parse(localStorage.getItem('solicitudes') || '[]');
